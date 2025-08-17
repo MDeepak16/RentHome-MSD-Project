@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentHome - My Properties</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Montserrat', sans-serif; margin: 0; background-color: #1a1a1a; color: #EAEAEA; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background-color: rgba(30, 30, 30, 0.9); border-bottom: 1px solid #333; }
+        .navbar .logo { font-size: 1.8rem; font-weight: 700; color: #FFD700; text-decoration: none; }
+        .nav-links { flex-grow: 1; text-align: center; }
+        .nav-links a { color: #EAEAEA; text-decoration: none; margin: 0 20px; font-weight: 600; transition: color 0.3s ease; }
+        .nav-links a.active, .nav-links a:hover { color: #FFD700; }
+        .nav-actions .btn { padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; margin-left: 15px; text-decoration: none; }
+        .btn-add-property { background-color: #FFD700; color: #1a1a1a; border: 2px solid #FFD700; }
+        .btn-add-property:hover { background-color: #FFC700; }
+        .btn-logout { background-color: transparent; color: #FFD700; border: 2px solid #FFD700; }
+        .btn-logout:hover { background-color: #FFD700; color: #1a1a1a; }
+        .main-container { padding: 40px; max-width: 1200px; margin: 0 auto; }
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .page-header h1 { font-size: 2.8rem; margin: 0; }
+        .properties-list .property-item {
+            display: grid; grid-template-columns: 200px 1fr auto auto; align-items: center; background-color: #2b2b2b;
+            border-radius: 15px; padding: 20px; margin-bottom: 20px; gap: 25px;
+        }
+        .property-item img { width: 100%; height: 120px; object-fit: cover; border-radius: 10px; }
+        .property-item .info h3 { margin: 0 0 10px 0; font-size: 1.6rem; }
+        .property-item .info p { margin: 0; color: #BDBDBD; font-size: 1.1rem; }
+        .property-item .price { font-size: 1.3rem; font-weight: 600; color: #FFD700; }
+        .property-item .actions .btn-action {
+            background: #444; color: #fff; border: none; font-size: 0.9rem; padding: 10px 18px;
+            border-radius: 8px; cursor: pointer; margin-left: 10px; transition: background-color 0.2s; text-decoration: none; display: inline-block;
+        }
+        .property-item .actions .btn-action:hover { background: #555; }
+        .property-item .actions .btn-delete { background-color: #c0392b; }
+        .property-item .actions .btn-delete:hover { background-color: #e74c3c; }
+        .no-properties { color: #BDBDBD; font-size: 1.2rem; text-align: center; padding: 50px; background-color: #2b2b2b; border-radius: 15px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="owner-dashboard.html" class="logo">RentHome</a>
+        <div class="nav-links">
+            <a href="owner-dashboard.html">Home</a>
+            <a href="owner-properties.html" class="active">My Properties</a>
+            <a href="owner-bookings.html">Bookings</a>
+            <a href="owner-profile.html">Profile</a>
+        </div>
+        <div class="nav-actions">
+             <a href="add-property.html" class="btn btn-add-property"><i class="fas fa-plus"></i> Add New Property</a>
+             <button class="btn btn-logout" onclick="window.location.href='index.html'">Logout</button>
+        </div>
+    </nav>
+    <div class="main-container">
+        <div class="page-header">
+            <h1>My Properties</h1>
+        </div>
+        <div class="properties-list" id="propertiesList"></div>
+    </div>
+    <script>
+        let ownerProperties = [
+            { id: 2, name: 'Modern Sea View Apartment', location: 'Mumbai', image: 'images/mumbai-apartment.jpeg', price: 85000 },
+            { id: 3, name: 'Garden View Residence', location: 'Bangalore', image: 'images/bangalore-home.jpeg', price: 55000 },
+            { id: 4, name: 'Gachibowli Tech Park Flat', location: 'Hyderabad', image: 'images/house1.jpeg', price: 32000 }
+        ];
+        const propertiesList = document.getElementById('propertiesList');
+        function displayOwnerProperties() {
+            propertiesList.innerHTML = '';
+            if (ownerProperties.length === 0) {
+                propertiesList.innerHTML = '<p class="no-properties">You have not listed any properties yet. Click "Add New Property" to get started.</p>';
+                return;
+            }
+            ownerProperties.forEach(prop => {
+                const formattedPrice = prop.price.toLocaleString('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 });
+                const propertyItem = `
+                    <div class="property-item" data-id="${prop.id}">
+                        <img src="${prop.image}" alt="${prop.name}">
+                        <div class="info">
+                            <h3>${prop.name}</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> ${prop.location}</p>
+                        </div>
+                        <div class="price">${formattedPrice} / month</div>
+                        <div class="actions">
+                            <a href="edit-property.html?id=${prop.id}" class="btn-action">Edit</a>
+                            <button class="btn-action btn-delete">Delete</button>
+                        </div>
+                    </div>`;
+                propertiesList.innerHTML += propertyItem;
+            });
+            addDeleteListeners();
+        }
+        function addDeleteListeners() {
+            document.querySelectorAll('.btn-delete').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const propertyItem = event.target.closest('.property-item');
+                    const propertyId = parseInt(propertyItem.dataset.id);
+                    if (confirm('Are you sure you want to delete this property?')) {
+                        ownerProperties = ownerProperties.filter(p => p.id !== propertyId);
+                        displayOwnerProperties();
+                        alert('Property has been deleted.');
+                    }
+                });
+            });
+        }
+        window.addEventListener('load', displayOwnerProperties);
+    </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentHome - Manage Bookings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Montserrat', sans-serif; margin: 0; background-color: #1a1a1a; color: #EAEAEA; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background-color: rgba(30, 30, 30, 0.9); border-bottom: 1px solid #333; }
+        .navbar .logo { font-size: 1.8rem; font-weight: 700; color: #FFD700; text-decoration: none; }
+        .nav-links { flex-grow: 1; text-align: center; }
+        .nav-links a { color: #EAEAEA; text-decoration: none; margin: 0 20px; font-weight: 600; transition: color 0.3s ease; }
+        .nav-links a.active, .nav-links a:hover { color: #FFD700; }
+        .nav-actions .btn { padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; margin-left: 15px; }
+        .btn-add-property { background-color: #FFD700; color: #1a1a1a; border: 2px solid #FFD700; }
+        .btn-add-property:hover { background-color: #FFC700; }
+        .btn-logout { background-color: transparent; color: #FFD700; border: 2px solid #FFD700; }
+        .btn-logout:hover { background-color: #FFD700; color: #1a1a1a; }
+        .main-container { padding: 40px; max-width: 1200px; margin: 0 auto; }
+        
+        .page-header { margin-bottom: 30px; }
+        .page-header h1 { font-size: 2.8rem; margin: 0; }
+
+        /* Booking List Styles */
+        .bookings-list .booking-item {
+            display: grid;
+            grid-template-columns: 150px 1fr auto;
+            align-items: center;
+            background-color: #2b2b2b;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            gap: 25px;
+        }
+        .booking-item img { width: 100%; height: 100px; object-fit: cover; border-radius: 10px; }
+        .booking-item .info h3 { margin: 0 0 10px 0; font-size: 1.4rem; }
+        .booking-item .info p { margin: 0 0 5px 0; color: #BDBDBD; }
+        
+        .booking-item .actions { text-align: right; }
+        .actions .status {
+            display: block;
+            margin-bottom: 15px;
+            font-weight: 600;
+            padding: 5px 15px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        .status.confirmed { background-color: #27ae60; color: #fff; }
+        .status.pending { background-color: #f39c12; color: #fff; }
+        .status.completed { background-color: #7f8c8d; color: #fff; }
+        .status.rejected { background-color: #999; color: #eee; }
+
+        .actions .btn-action {
+            background: #444; color: #fff; border: none; font-size: 0.9rem;
+            padding: 10px 18px; border-radius: 8px; cursor: pointer;
+            margin-left: 10px; transition: background-color 0.2s;
+        }
+        .actions .btn-approve { background-color: #2ecc71; }
+        .actions .btn-approve:hover { background-color: #27ae60; }
+        .actions .btn-reject { background-color: #c0392b; }
+        .actions .btn-reject:hover { background-color: #e74c3c; }
+
+        .no-bookings { color: #BDBDBD; font-size: 1.2rem; text-align: center; padding: 50px; background-color: #2b2b2b; border-radius: 15px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+    <a href="owner-dashboard.html" class="logo">RentHome</a>
+    <div class="nav-links">
+        <a href="owner-dashboard.html">Home</a>
+        <a href="owner-properties.html">My Properties</a>
+        <a href="owner-bookings.html" class="active">Bookings</a>
+        <a href="owner-profile.html">Profile</a>
+    </div>
+    <div class="nav-actions">
+        <button class="btn btn-add-property" onclick="window.location.href='add-property.html'">
+    <i class="fas fa-plus"></i> Add New Property
+</button>
+        <button class="btn btn-logout" onclick="window.location.href='index.html'">Logout</button>
+    </div>
+</nav>
+
+    <div class="main-container">
+        <div class="page-header">
+            <h1>Manage Bookings</h1>
+        </div>
+        <div class="bookings-list" id="bookingsList">
+            </div>
+    </div>
+
+    <script>
+        let bookingRequests = [
+            { id: 1, propertyName: 'Modern Sea View Apartment', propertyImage: 'images/mumbai-apartment.jpeg', customerName: 'Priya Patel', dates: '15 Oct - 15 Nov, 2025', status: 'Pending' },
+            { id: 2, propertyName: 'Garden View Residence', propertyImage: 'images/bangalore-home.jpeg', customerName: 'Rohan Kumar', dates: '01 Oct - 31 Oct, 2025', status: 'Confirmed' },
+            { id: 3, propertyName: 'Gachibowli Tech Park Flat', propertyImage: 'images/house1.jpeg', customerName: 'Ananya Reddy', dates: '01 Sep - 30 Sep, 2025', status: 'Completed' },
+            { id: 4, propertyName: 'Garden View Residence', propertyImage: 'images/bangalore-home.jpeg', customerName: 'Vikram Singh', dates: '05 Nov - 05 Dec, 2025', status: 'Pending' }
+        ];
+
+        const bookingsList = document.getElementById('bookingsList');
+
+        function displayBookings() {
+            bookingsList.innerHTML = ''; // Clear list before redrawing
+
+            if (bookingRequests.length === 0) {
+                bookingsList.innerHTML = '<p class="no-bookings">You have no booking requests at the moment.</p>';
+                return;
+            }
+
+            bookingRequests.forEach(req => {
+                let actionButtons = '';
+                if (req.status === 'Pending') {
+                    actionButtons = `
+                        <button class="btn-action btn-approve" data-id="${req.id}">Approve</button>
+                        <button class="btn-action btn-reject" data-id="${req.id}">Reject</button>
+                    `;
+                }
+                
+                const bookingItem = `
+                    <div class="booking-item">
+                        <img src="${req.propertyImage}" alt="${req.propertyName}">
+                        <div class="info">
+                            <h3>${req.propertyName}</h3>
+                            <p><strong>Tenant:</strong> ${req.customerName}</p>
+                            <p><strong>Dates:</strong> ${req.dates}</p>
+                        </div>
+                        <div class="actions">
+                            <span class="status ${req.status.toLowerCase()}">${req.status}</span>
+                            <div class="action-buttons">${actionButtons}</div>
+                        </div>
+                    </div>
+                `;
+                bookingsList.innerHTML += bookingItem;
+            });
+            
+            // Add event listeners to the new action buttons
+            addEventListeners();
+        }
+
+        function handleBookingAction(bookingId, newStatus) {
+            const booking = bookingRequests.find(b => b.id === bookingId);
+            if (booking) {
+                booking.status = newStatus;
+                displayBookings(); // Redraw the entire list to reflect the change
+            }
+        }
+
+        function addEventListeners() {
+            document.querySelectorAll('.btn-approve').forEach(button => {
+                button.addEventListener('click', event => {
+                    const bookingId = parseInt(event.target.dataset.id);
+                    handleBookingAction(bookingId, 'Confirmed');
+                    alert('Booking has been confirmed!');
+                });
+            });
+
+            document.querySelectorAll('.btn-reject').forEach(button => {
+                button.addEventListener('click', event => {
+                    const bookingId = parseInt(event.target.dataset.id);
+                    handleBookingAction(bookingId, 'Rejected');
+                    alert('Booking has been rejected.');
+                });
+            });
+        }
+
+        window.addEventListener('load', displayBookings);
+    </script>
+</body>
+</html>

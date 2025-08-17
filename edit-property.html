@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentHome - Edit Property</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Styles are identical to add-property.html for consistency */
+        body { font-family: 'Montserrat', sans-serif; margin: 0; background-color: #1a1a1a; color: #EAEAEA; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background-color: rgba(30, 30, 30, 0.9); border-bottom: 1px solid #333; }
+        .navbar .logo { font-size: 1.8rem; font-weight: 700; color: #FFD700; text-decoration: none; }
+        .nav-links { flex-grow: 1; text-align: center; }
+        .nav-links a { color: #EAEAEA; text-decoration: none; margin: 0 20px; font-weight: 600; transition: color 0.3s ease; }
+        .nav-links a:hover { color: #FFD700; }
+        .nav-actions .btn { padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; margin-left: 15px; }
+        .btn-logout { background-color: transparent; color: #FFD700; border: 2px solid #FFD700; }
+        .btn-logout:hover { background-color: #FFD700; color: #1a1a1a; }
+        
+        .main-container { padding: 40px; max-width: 900px; margin: 0 auto; }
+        .form-container { background-color: #2b2b2b; padding: 40px; border-radius: 20px; }
+        .page-header h1 { font-size: 2.5rem; margin: 0 0 30px 0; text-align: center; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #BDBDBD; }
+        input[type="text"], input[type="number"], select, textarea {
+            width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #555;
+            background-color: #333; color: #EAEAEA; font-size: 1rem; box-sizing: border-box;
+        }
+        textarea { resize: vertical; min-height: 120px; }
+        
+        .amenities-group { margin-top: 10px; }
+        .amenities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+        .amenity-item { display: flex; align-items: center; background-color: #333; padding: 10px; border-radius: 8px; }
+        .amenity-item input { margin-right: 10px; }
+
+        .form-actions { display: flex; justify-content: flex-end; gap: 15px; margin-top: 30px; }
+        .btn { padding: 12px 25px; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+        .btn-primary { background-color: #FFD700; color: #1a1a1a; }
+        .btn-secondary { background-color: #555; color: #fff; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="owner-dashboard.html" class="logo">RentHome</a>
+        <div class="nav-links">
+            <a href="owner-dashboard.html">Home</a>
+            <a href="owner-properties.html">My Properties</a>
+            <a href="owner-bookings.html">Bookings</a>
+            <a href="owner-profile.html">Profile</a>
+        </div>
+        <div class="nav-actions">
+            <button class="btn btn-logout" onclick="window.location.href='index.html'">Logout</button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="form-container">
+            <div class="page-header">
+                <h1>Edit Property Details</h1>
+            </div>
+            <form id="editPropertyForm">
+                <div class="form-group">
+                    <label for="propertyName">Property Name / Title</label>
+                    <input type="text" id="propertyName" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="address">Full Address</label>
+                        <input type="text" id="address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <select id="city" required>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Bangalore">Bangalore</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="price">Monthly Rent (₹)</label>
+                        <input type="number" id="price" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bedrooms">Bedrooms (BHK)</label>
+                        <input type="number" id="bedrooms" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bathrooms">Bathrooms</label>
+                        <input type="number" id="bathrooms" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="sqft">Area (sq. ft.)</label>
+                        <input type="number" id="sqft" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="description">Detailed Description</label>
+                    <textarea id="description" required></textarea>
+                </div>
+                <div class="form-group amenities-group">
+                    <label>Amenities</label>
+                    <div class="amenities-grid" id="amenitiesGrid">
+                        <label class="amenity-item"><input type="checkbox" name="amenity" value="Wi-Fi"> Wi-Fi</label>
+                        <label class="amenity-item"><input type="checkbox" name="amenity" value="Air Conditioning"> Air Conditioning</label>
+                        <label class="amenity-item"><input type="checkbox" name="amenity" value="Parking"> Parking</label>
+                        <label class="amenity-item"><input type="checkbox" name="amenity" value="Pool"> Pool</label>
+                        <label class="amenity-item"><input type="checkbox" name="amenity" value="Gym"> Gym</label>
+                        <label class="amenity-item"><input type="checkbox" name="amenity" value="Garden"> Garden</label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <a href="owner-properties.html" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // This is a master list of properties. In a real app, you'd fetch this from a server.
+        const allProperties = [
+            { id: 1, name: 'Spacious 3BHK Villa', location: 'Hyderabad', image: 'images/hyderabad-villa.jpeg', beds: 3, baths: 3, sqft: '2200', price: 45000, description: 'A beautiful and spacious villa...', address: '123 Jubilee Hills, Hyderabad', amenities: ['Wi-Fi', 'Air Conditioning', 'Parking', 'Garden'] },
+            { id: 2, name: 'Modern Sea View Apartment', location: 'Mumbai', image: 'images/mumbai-apartment.jpeg', beds: 2, baths: 2, sqft: '1400', price: 85000, description: 'Enjoy stunning sea views...', address: '456 Marine Drive, Mumbai', amenities: ['Wi-Fi', 'Air Conditioning', 'Pool', 'Gym'] },
+            { id: 3, name: 'Garden View Residence', location: 'Bangalore', image: 'images/bangalore-home.jpeg', beds: 3, baths: 2, sqft: '1900', price: 55000, description: 'A quiet and peaceful home...', address: '789 Indiranagar, Bangalore', amenities: ['Wi-Fi', 'Parking', 'Garden'] },
+            { id: 4, name: 'Gachibowli Tech Park Flat', location: 'Hyderabad', image: 'images/house1.jpeg', beds: 2, baths: 2, sqft: '1300', price: 32000, description: 'Ideal for professionals...', address: '101 Financial District, Hyderabad', amenities: ['Wi-Fi', 'Gym'] }
+        ];
+
+        window.addEventListener('load', () => {
+            const params = new URLSearchParams(window.location.search);
+            const propertyId = parseInt(params.get('id'));
+            const property = allProperties.find(p => p.id === propertyId);
+
+            if (property) {
+                // Pre-fill the form with the property's data
+                document.getElementById('propertyName').value = property.name;
+                document.getElementById('address').value = property.address;
+                document.getElementById('city').value = property.location;
+                document.getElementById('price').value = property.price;
+                document.getElementById('bedrooms').value = property.beds;
+                document.getElementById('bathrooms').value = property.baths;
+                document.getElementById('sqft').value = property.sqft;
+                document.getElementById('description').value = property.description;
+
+                // Check the amenities checkboxes
+                const amenityCheckboxes = document.querySelectorAll('input[name="amenity"]');
+                amenityCheckboxes.forEach(checkbox => {
+                    if (property.amenities.includes(checkbox.value)) {
+                        checkbox.checked = true;
+                    }
+                });
+            } else {
+                alert('Property not found!');
+                window.location.href = 'owner-properties.html';
+            }
+        });
+
+        document.getElementById('editPropertyForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            alert('Property details updated successfully!');
+            window.location.href = 'owner-properties.html';
+        });
+    </script>
+</body>
+</html>

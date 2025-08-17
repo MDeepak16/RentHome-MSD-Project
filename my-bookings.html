@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentHome - My Bookings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            background-color: #1a1a1a;
+            color: #EAEAEA;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: rgba(30, 30, 30, 0.9);
+            border-bottom: 1px solid #333;
+        }
+        .navbar .logo { font-size: 1.8rem; font-weight: 700; color: #FFD700; text-decoration: none; }
+        .navbar .nav-links a { color: #EAEAEA; text-decoration: none; margin: 0 15px; font-weight: 600; transition: color 0.3s ease; }
+        .navbar .nav-links a.active, .navbar .nav-links a:hover { color: #FFD700; }
+        .btn-logout {
+            padding: 10px 20px; border: 2px solid #FFD700; border-radius: 8px; background-color: transparent;
+            color: #FFD700; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+        }
+        .btn-logout:hover { background-color: #FFD700; color: #1a1a1a; }
+        .main-container { padding: 40px; }
+        .page-header h1 { font-size: 2.8rem; margin-bottom: 30px; }
+
+        /* Bookings List Styles */
+        .bookings-list .booking-item {
+            display: flex;
+            align-items: center;
+            background-color: #2b2b2b;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            gap: 20px;
+        }
+        .booking-item img { width: 200px; height: 130px; object-fit: cover; border-radius: 10px; }
+        .booking-item .info { flex-grow: 1; }
+        .booking-item .info h3 { margin: 0 0 10px 0; font-size: 1.6rem; }
+        .booking-item .info p { margin: 0 0 5px 0; color: #BDBDBD; }
+        .booking-item .status {
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        .status.confirmed { background-color: #27ae60; color: #fff; } /* Green */
+        .status.pending { background-color: #f39c12; color: #fff; } /* Orange */
+        .status.completed { background-color: #7f8c8d; color: #fff; } /* Gray */
+        .no-bookings { color: #BDBDBD; font-size: 1.2rem; text-align: center; padding: 50px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+    <a href="customer-dashboard.html" class="logo">RentHome</a>
+    <div class="nav-links">
+        <a href="customer-dashboard.html">Home</a>
+        <a href="browse-properties.html">Browse Properties</a>
+        <a href="my-bookings.html" class="active">My Bookings</a>
+        <a href="customer-profile.html">Profile</a>
+    </div>
+    <button class="btn-logout" onclick="window.location.href='index.html'">Logout</button>
+</nav>
+
+    <div class="main-container">
+        <div class="page-header">
+            <h1>My Bookings</h1>
+        </div>
+
+        <div class="bookings-list" id="bookingsList">
+            </div>
+    </div>
+
+    <script>
+        // Mock data for the customer's bookings
+        const myBookings = [
+            {
+                name: 'Modern Sea View Apartment',
+                location: 'Mumbai',
+                image: 'images/mumbai-apartment.jpeg',
+                status: 'Confirmed',
+                dates: '15 Sep, 2025 - 14 Oct, 2025'
+            },
+            {
+                name: 'Garden View Residence',
+                location: 'Bangalore',
+                image: 'images/bangalore-home.jpeg',
+                status: 'Pending',
+                dates: 'Request for 01 Nov, 2025'
+            },
+            {
+                name: 'Gachibowli Tech Park Flat',
+                location: 'Hyderabad',
+                image: 'images/house1.jpeg',
+                status: 'Completed',
+                dates: '01 Jul, 2025 - 31 Jul, 2025'
+            }
+        ];
+
+        const bookingsList = document.getElementById('bookingsList');
+
+        function displayBookings() {
+            if (myBookings.length === 0) {
+                bookingsList.innerHTML = '<p class="no-bookings">You have no active or past bookings.</p>';
+                return;
+            }
+
+            myBookings.forEach(booking => {
+                const statusClass = booking.status.toLowerCase();
+                const bookingItem = `
+                    <div class="booking-item">
+                        <img src="${booking.image}" alt="${booking.name}">
+                        <div class="info">
+                            <h3>${booking.name}</h3>
+                            <p>${booking.location}</p>
+                            <p><strong>Dates:</strong> ${booking.dates}</p>
+                        </div>
+                        <div class="status ${statusClass}">${booking.status}</div>
+                    </div>
+                `;
+                bookingsList.innerHTML += bookingItem;
+            });
+        }
+
+        window.addEventListener('load', displayBookings);
+    </script>
+</body>
+</html>
