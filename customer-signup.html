@@ -5,61 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RentHome - Customer Sign Up</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-    
     <style>
-        /* CSS remains the same */
         body {
             font-family: 'Montserrat', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            color: #EAEAEA;
-            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/background.jpeg');
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: cover;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; margin: 0;
+            background-color: #F8F9FA;
+            color: #36454F;
         }
         .signup-container {
-            width: 400px;
-            text-align: center;
-            background-color: rgba(30, 30, 30, 0.85);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 400px; text-align: center;
+            background-color: #FFFFFF;
+            padding: 50px; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #E9ECEF;
         }
-        header h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 30px;
-            color: #FFFFFF;
-        }
+        header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 30px; }
         .signup-form .input-group { margin-bottom: 20px; text-align: left; }
-        .signup-form label { display: block; margin-bottom: 8px; font-weight: 600; color: #BDBDBD; }
+        .signup-form label { display: block; margin-bottom: 8px; font-weight: 600; color: #555; }
         .signup-form input {
-            width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #555;
-            background-color: #333; color: #EAEAEA; font-size: 1rem; box-sizing: border-box;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            width: 100%; padding: 12px 15px; border-radius: 8px;
+            border: 1px solid #ccc; background-color: #F8F9FA;
+            color: #36454F; font-size: 1rem; box-sizing: border-box;
+            transition: border-color 0.3s ease;
         }
-        .signup-form input:focus { outline: none; border-color: #FFD700; box-shadow: 0 0 10px rgba(255, 215, 0, 0.2); }
+        .signup-form input:focus { outline: none; border-color: #4169E1; }
         .btn-signup {
-            width: 100%; padding: 15px; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 600;
-            cursor: pointer; transition: all 0.3s ease; color: #252525; background-color: #FFD700; margin-top: 10px;
+            width: 100%; padding: 15px; border: none; border-radius: 10px; font-size: 1.1rem;
+            font-weight: 600; cursor: pointer; color: #FFFFFF;
+            background-color: #4169E1;
+            margin-top: 10px; transition: background-color 0.3s ease;
         }
-        .btn-signup:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25); background-color: #FFC700; }
-        .form-links { margin-top: 25px; color: #BDBDBD; }
-        .form-links a { color: #FFD700; text-decoration: none; font-weight: 600; transition: text-decoration 0.2s ease; }
+        .btn-signup:hover { background-color: #3557bd; }
+        .form-links { margin-top: 25px; color: #555; font-size: 0.9rem; }
+        .form-links a { color: #4169E1; text-decoration: none; font-weight: 600; }
         .form-links a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
-
     <div class="signup-container">
-        <header>
-            <h1>Create Account</h1>
-        </header>
+        <header><h1>Create Account</h1></header>
         <form class="signup-form" id="signupForm">
             <div class="input-group">
                 <label for="fullname">Full Name</label>
@@ -84,19 +69,12 @@
             <p><a href="index.html">← Back to Home</a></p>
         </div>
     </div>
-
     <script>
         document.getElementById('signupForm').addEventListener('submit', function(event) {
-            // Prevent the form from submitting the default way
             event.preventDefault();
-
-            // Show a success message
             alert('Account created successfully! Redirecting to the home page.');
-
-            // Redirect to the index page
             window.location.href = 'index.html';
         });
     </script>
-
 </body>
 </html>

@@ -1,85 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>RentHome - Browse Properties</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentHome - Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        /* CSS remains the same... */
-        body { font-family: 'Montserrat', sans-serif; margin: 0; background-color: #1a1a1a; color: #EAEAEA; }
-        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background-color: rgba(30, 30, 30, 0.9); border-bottom: 1px solid #333; }
-        .navbar .logo { font-size: 1.8rem; font-weight: 700; color: #FFD700; text-decoration: none; }
-        .navbar .nav-links a { color: #EAEAEA; text-decoration: none; margin: 0 15px; font-weight: 600; transition: color 0.3s ease; }
-        .navbar .nav-links a.active, .navbar .nav-links a:hover { color: #FFD700; }
-        .btn-logout { padding: 10px 20px; border: 2px solid #FFD700; border-radius: 8px; background-color: transparent; color: #FFD700; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
-        .btn-logout:hover { background-color: #FFD700; color: #1a1a1a; }
-        .main-container { padding: 40px; }
-        .page-header h1 { font-size: 2.8rem; margin-bottom: 30px; }
-        .filter-bar { display: flex; gap: 20px; align-items: center; background-color: #2b2b2b; padding: 20px; border-radius: 15px; margin-bottom: 40px; }
-        .filter-group { display: flex; flex-direction: column; }
-        .filter-group label { margin-bottom: 8px; font-size: 0.9rem; color: #BDBDBD; }
-        .filter-group input, .filter-group select { padding: 10px; font-size: 1rem; border: 1px solid #555; border-radius: 8px; background-color: #333; color: #EAEAEA; }
-        .btn-filter { align-self: flex-end; padding: 10px 30px; font-size: 1rem; border: none; border-radius: 8px; background-color: #FFD700; color: #1a1a1a; font-weight: 600; cursor: pointer; }
+        body { font-family: 'Montserrat', sans-serif; margin: 0; background-color: #F8F9FA; color: #36454F; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background-color: #FFFFFF; border-bottom: 1px solid #E9ECEF; }
+        .navbar .logo { font-size: 1.8rem; font-weight: 700; color: #4169E1; text-decoration: none; }
+        .nav-links a { color: #36454F; text-decoration: none; margin: 0 15px; font-weight: 600; }
+        .nav-links a.active, .nav-links a:hover { color: #4169E1; }
+        .nav-actions .btn { padding: 8px 15px; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; margin-left: 10px; transition: all 0.3s ease; font-size: 0.9rem; }
+        .btn-switch-view { background-color: transparent; color: #4169E1; border: 2px solid #4169E1; }
+        .btn-switch-view:hover { background-color: #4169E1; color: #FFFFFF; }
+        .btn-logout { background-color: #36454F; color: #FFFFFF; border: 2px solid #36454F; }
+        .btn-logout:hover { background-color: #555; }
+        
+        .main-container { padding: 40px; max-width: 1200px; margin: 0 auto; }
+        .welcome-header { text-align: center; margin-bottom: 40px; }
+        .welcome-header h1 { font-size: 2.8rem; margin-bottom: 10px; }
+        .search-bar { display: flex; justify-content: center; margin-bottom: 50px; }
+        .search-bar input {
+            width: 50%; padding: 15px 20px; font-size: 1.1rem; border: 1px solid #E9ECEF;
+            border-radius: 10px 0 0 10px; background-color: #FFFFFF; color: #36454F; outline: none;
+        }
+        .search-bar button {
+            padding: 15px 30px; font-size: 1.1rem; border: none; border-radius: 0 10px 10px 0;
+            background-color: #4169E1; color: #FFFFFF; font-weight: 600; cursor: pointer;
+        }
         .properties-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
-        .property-card { background-color: #2b2b2b; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); transition: transform 0.3s ease; }
-        .property-card:hover { transform: translateY(-10px); }
+        .property-card {
+            background-color: #FFFFFF; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); border: 1px solid #E9ECEF;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .property-card:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); }
         .property-card img { width: 100%; height: 200px; object-fit: cover; }
-        .property-card .card-content { padding: 20px; color: #EAEAEA; }
-        .card-content h3 { margin-top: 0; font-size: 1.4rem; }
-        .card-content .location { color: #BDBDBD; margin-bottom: 15px; }
-        .card-content .details { display: flex; justify-content: space-around; margin-bottom: 20px; color: #BDBDBD; }
+        .property-card .card-content { padding: 20px; }
+        .card-content h3 { margin-top: 0; font-size: 1.4rem; color: #36454F; }
+        .card-content .location { color: #555; margin-bottom: 15px; }
+        .card-content .details { display: flex; justify-content: space-around; margin-bottom: 20px; color: #555; }
         .details span { display: flex; align-items: center; gap: 8px; }
-        .card-content .price { font-size: 1.5rem; font-weight: 700; color: #FFD700; }
-        .no-results { color: #BDBDBD; font-size: 1.2rem; text-align: center; grid-column: 1 / -1; }
-        a.property-link { text-decoration: none; } /* Removes underline from the card link */
+        .card-content .price { font-size: 1.5rem; font-weight: 700; color: #4169E1; }
+        a.property-link { text-decoration: none; }
+        .no-results { color: #555; font-size: 1.2rem; text-align: center; grid-column: 1 / -1; }
+        .footer { background-color: #FFFFFF; border-top: 1px solid #E9ECEF; color: #555; text-align: center; padding: 30px 20px; margin-top: 60px; }
+        .footer a { color: #4169E1; text-decoration: none; }
     </style>
 </head>
 <body>
     <nav class="navbar">
-    <a href="customer-dashboard.html" class="logo">RentHome</a>
-    <div class="nav-links">
-        <a href="customer-dashboard.html" class="active">Home</a>
-        <a href="browse-properties.html">Browse Properties</a>
-        <a href="my-bookings.html">My Bookings</a>
-        <a href="customer-profile.html">Profile</a>
-    </div>
-    <button class="btn-logout" onclick="window.location.href='index.html'">Logout</button>
-</nav>
-
-    <div class="main-container">
-        <div class="page-header"><h1>Browse All Properties</h1></div>
-        <div class="filter-bar">
-            <div class="filter-group"><label for="locationFilter">Location</label><input type="text" id="locationFilter" placeholder="Enter City..."></div>
-            <div class="filter-group"><label for="minPriceFilter">Min Price (₹)</label><input type="number" id="minPriceFilter" placeholder="e.g., 30000"></div>
-            <div class="filter-group"><label for="maxPriceFilter">Max Price (₹)</label><input type="number" id="maxPriceFilter" placeholder="e.g., 90000"></div>
-            <div class="filter-group"><label for="bedsFilter">Bedrooms</label><select id="bedsFilter"><option value="any">Any</option><option value="2">2 BHK</option><option value="3">3 BHK</option></select></div>
-            <button class="btn-filter" id="applyFiltersBtn">Apply Filters</button>
+        <a href="customer-dashboard.html" class="logo">RentHome</a>
+        <div class="nav-links">
+            <a href="customer-dashboard.html" class="active">Home</a>
+            <a href="browse-properties.html">Browse Properties</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="customer-profile.html">Profile</a>
         </div>
+        <div class="nav-actions">
+            <a href="owner-dashboard.html" class="btn btn-switch-view">Switch to Hosting</a>
+            <button class="btn btn-logout" onclick="window.location.href='index.html'">Logout</button>
+        </div>
+    </nav>
+    <div class="main-container">
+        <div class="welcome-header">
+            <h1>Find Your Next Perfect Home</h1>
+            <p>The best properties in the city are waiting for you.</p>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Enter a city like Hyderabad, Mumbai, or Bangalore...">
+            <button id="searchBtn">Search</button>
+        </div>
+        <h2>Featured Properties</h2>
         <div class="properties-grid" id="propertiesGrid"></div>
     </div>
-
+    <footer class="footer">
+        <p>&copy; 2025 RentHome. All Rights Reserved. | <a href="about.html">About</a> | <a href="contact.html">Contact</a> | <a href="faq.html">FAQ</a></p>
+    </footer>
     <script>
-        // UPDATED DATA with id, description, and amenities
         const allProperties = [
-            { id: 1, name: 'Spacious 3BHK Villa', location: 'Hyderabad', image: 'images/hyderabad-villa.jpeg', beds: 3, baths: 3, sqft: '2,200', price: 45000, description: 'A beautiful villa...', amenities: ['Wi-Fi', 'Parking'] },
-            { id: 2, name: 'Modern Sea View Apartment', location: 'Mumbai', image: 'images/mumbai-apartment.jpeg', beds: 2, baths: 2, sqft: '1,400', price: 85000, description: 'Stunning sea views...', amenities: ['Wi-Fi', 'Pool'] },
-            { id: 3, name: 'Garden View Residence', location: 'Bangalore', image: 'images/bangalore-home.jpeg', beds: 3, baths: 2, sqft: '1,900', price: 55000, description: 'Quiet and peaceful...', amenities: ['Wi-Fi', 'Garden'] },
-            { id: 4, name: 'Gachibowli Tech Park Flat', location: 'Hyderabad', image: 'images/house1.jpeg', beds: 2, baths: 2, sqft: '1,300', price: 32000, description: 'Ideal for professionals...', amenities: ['Wi-Fi', 'Gym'] },
-            { id: 5, name: 'Bandra West Luxury Flat', location: 'Mumbai', image: 'images/apartment1.jpeg', beds: 3, baths: 3, sqft: '2,100', price: 120000, description: 'Experience luxury living...', amenities: ['Wi-Fi', 'Pool'] },
-            { id: 6, name: 'Koramangala Cozy Home', location: 'Bangalore', image: 'images/cottage1.jpeg', beds: 2, baths: 1, sqft: '1,100', price: 40000, description: 'A cozy and charming home...', amenities: ['Wi-Fi', 'Parking'] }
+            { id: 1, name: 'Spacious 3BHK Villa', location: 'Hyderabad', image: 'images/hyderabad-villa.jpeg', beds: 3, baths: 3, sqft: '2,200', price: 45000 },
+            { id: 2, name: 'Modern Sea View Apartment', location: 'Mumbai', image: 'images/mumbai-apartment.jpeg', beds: 2, baths: 2, sqft: '1,400', price: 85000 },
+            { id: 3, name: 'Garden View Residence', location: 'Bangalore', image: 'images/bangalore-home.jpeg', beds: 3, baths: 2, sqft: '1,900', price: 55000 },
         ];
-
         const propertiesGrid = document.getElementById('propertiesGrid');
-
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
         function displayProperties(properties) {
             propertiesGrid.innerHTML = '';
             if (properties.length === 0) {
-                propertiesGrid.innerHTML = '<p class="no-results">No properties match your criteria.</p>';
+                propertiesGrid.innerHTML = '<p class="no-results">Sorry, no properties found for this location.</p>';
                 return;
             }
             properties.forEach(prop => {
                 const formattedPrice = prop.price.toLocaleString('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 });
-                // UPDATED CARD: Now wrapped in an <a> tag
                 const propertyCardHTML = `
                     <a href="property-details.html?id=${prop.id}" class="property-link">
                         <div class="property-card">
@@ -95,25 +111,19 @@
                                 <p class="price">${formattedPrice} / month</p>
                             </div>
                         </div>
-                    </a>
-                `;
+                    </a>`;
                 propertiesGrid.innerHTML += propertyCardHTML;
             });
         }
-        
-        // The rest of the script (filter logic and load event) remains the same.
-        document.getElementById('applyFiltersBtn').addEventListener('click', () => {
-            const locationQuery = document.getElementById('locationFilter').value.toLowerCase();
-            const minPrice = parseFloat(document.getElementById('minPriceFilter').value) || 0;
-            const maxPrice = parseFloat(document.getElementById('maxPriceFilter').value) || Infinity;
-            const beds = document.getElementById('bedsFilter').value;
-            let filteredProperties = allProperties.filter(prop => {
-                const locationMatch = prop.location.toLowerCase().includes(locationQuery);
-                const priceMatch = prop.price >= minPrice && prop.price <= maxPrice;
-                const bedsMatch = (beds === 'any') || (prop.beds == beds);
-                return locationMatch && priceMatch && bedsMatch;
-            });
-            displayProperties(filteredProperties);
+        searchBtn.addEventListener('click', () => {
+            const query = searchInput.value.trim().toLowerCase();
+            if (query) {
+                // In a real app, you would fetch this data, here we just use the full list
+                const filteredProperties = allProperties.filter(prop => prop.location.toLowerCase().includes(query));
+                displayProperties(filteredProperties);
+            } else {
+                displayProperties(allProperties);
+            }
         });
         window.addEventListener('load', () => { displayProperties(allProperties); });
     </script>

@@ -5,206 +5,86 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RentHome - My Profile</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
     <style>
-        body {
-            font-family: 'Montserrat', sans-serif;
-            margin: 0;
-            background-color: #1a1a1a;
-            color: #EAEAEA;
-        }
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 40px;
-            background-color: rgba(30, 30, 30, 0.9);
-            border-bottom: 1px solid #333;
-        }
-        .navbar .logo { font-size: 1.8rem; font-weight: 700; color: #FFD700; text-decoration: none; }
-        .navbar .nav-links a { color: #EAEAEA; text-decoration: none; margin: 0 15px; font-weight: 600; transition: color 0.3s ease; }
-        .navbar .nav-links a.active, .navbar .nav-links a:hover { color: #FFD700; }
-        .btn-logout {
-            padding: 10px 20px; border: 2px solid #FFD700; border-radius: 8px; background-color: transparent;
-            color: #FFD700; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
-        }
-        .btn-logout:hover { background-color: #FFD700; color: #1a1a1a; }
-        
-        /* Main Content */
-        .main-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 40px;
-        }
+        body { font-family: 'Montserrat', sans-serif; margin: 0; background-color: #F8F9FA; color: #36454F; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background-color: #FFFFFF; border-bottom: 1px solid #E9ECEF; }
+        .navbar .logo { font-size: 1.8rem; font-weight: 700; color: #4169E1; text-decoration: none; }
+        .nav-links a { color: #36454F; text-decoration: none; margin: 0 15px; font-weight: 600; }
+        .nav-links a.active, .nav-links a:hover { color: #4169E1; }
+        .nav-actions .btn { padding: 8px 15px; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; margin-left: 10px; transition: all 0.3s ease; font-size: 0.9rem; }
+        .btn-switch-view { background-color: transparent; color: #4169E1; border: 2px solid #4169E1; }
+        .btn-switch-view:hover { background-color: #4169E1; color: #FFFFFF; }
+        .btn-logout { background-color: #36454F; color: #FFFFFF; border: 2px solid #36454F; }
+        .btn-logout:hover { background-color: #555; }
+        .main-container { display: flex; justify-content: center; align-items: center; padding: 40px; }
         .profile-container {
-            width: 600px;
-            background-color: #2b2b2b;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            width: 600px; background-color: #FFFFFF; padding: 40px;
+            border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); border: 1px solid #E9ECEF;
         }
         .profile-header { text-align: center; margin-bottom: 30px; }
-        .profile-header h1 { font-size: 2.5rem; margin: 0; }
-        
-        /* Form Styling */
-        .profile-form .input-group {
-            margin-bottom: 20px;
-        }
-        .profile-form label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #BDBDBD;
-        }
+        .profile-header h1 { font-size: 2.5rem; margin: 0; color: #36454F; }
+        .profile-form .input-group { margin-bottom: 20px; }
+        .profile-form label { display: block; margin-bottom: 8px; font-weight: 600; color: #555; }
         .profile-form input {
-            width: 100%;
-            padding: 12px 15px;
-            border-radius: 8px;
-            border: 1px solid #555;
-            background-color: #333;
-            color: #EAEAEA;
-            font-size: 1rem;
-            box-sizing: border-box;
-            transition: background-color 0.3s ease;
+            width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #ccc;
+            background-color: #F8F9FA; color: #36454F; font-size: 1rem; box-sizing: border-box; transition: background-color 0.3s ease;
         }
-        .profile-form input:disabled {
-            background-color: #2b2b2b; /* Make disabled fields blend in */
-            color: #999;
-            border-color: #2b2b2b;
-        }
-        
-        /* Button Styles */
-        .form-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 15px;
-            margin-top: 30px;
-        }
-        .btn {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .btn-primary { background-color: #FFD700; color: #1a1a1a; }
-        .btn-primary:hover { background-color: #FFC700; }
-        .btn-secondary { background-color: #555; color: #fff; }
-        .btn-secondary:hover { background-color: #666; }
-        .hidden { display: none; } /* Utility class to hide elements */
+        .profile-form input:disabled { background-color: #E9ECEF; color: #777; }
+        .form-actions { display: flex; justify-content: flex-end; gap: 15px; margin-top: 30px; }
+        .btn { padding: 12px 25px; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+        .btn-primary { background-color: #4169E1; color: #FFFFFF; }
+        .btn-primary:hover { background-color: #3557bd; }
+        .btn-secondary { background-color: #6c757d; color: #fff; }
+        .btn-secondary:hover { background-color: #5a6268; }
+        .hidden { display: none; }
+        .footer { background-color: #FFFFFF; border-top: 1px solid #E9ECEF; color: #555; text-align: center; padding: 30px 20px; margin-top: 60px; }
+        .footer a { color: #4169E1; text-decoration: none; }
     </style>
 </head>
 <body>
-
     <nav class="navbar">
-    <a href="customer-dashboard.html" class="logo">RentHome</a>
-    <div class="nav-links">
-        <a href="customer-dashboard.html">Home</a>
-        <a href="browse-properties.html">Browse Properties</a>
-        <a href="my-bookings.html">My Bookings</a>
-        <a href="customer-profile.html" class="active">Profile</a>
-    </div>
-    <button class="btn-logout" onclick="window.location.href='index.html'">Logout</button>
-</nav>
-
+        <a href="customer-dashboard.html" class="logo">RentHome</a>
+        <div class="nav-links">
+            <a href="customer-dashboard.html">Home</a>
+            <a href="browse-properties.html">Browse Properties</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="customer-profile.html" class="active">Profile</a>
+        </div>
+        <div class="nav-actions">
+            <a href="owner-dashboard.html" class="btn btn-switch-view">Switch to Hosting</a>
+            <button class="btn btn-logout" onclick="window.location.href='index.html'">Logout</button>
+        </div>
+    </nav>
     <div class="main-container">
         <div class="profile-container">
-            <div class="profile-header">
-                <h1>My Profile</h1>
-            </div>
+            <div class="profile-header"><h1>My Profile</h1></div>
             <form class="profile-form" id="profileForm">
-                <div class="input-group">
-                    <label for="fullName">Full Name</label>
-                    <input type="text" id="fullName" name="fullName" disabled>
-                </div>
-                <div class="input-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email" disabled>
-                </div>
-                <div class="input-group">
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" name="phone" disabled>
-                </div>
-                <hr style="border-color: #444; margin: 30px 0;">
-                <div class="input-group">
-                    <label for="currentPassword">Current Password</label>
-                    <input type="password" id="currentPassword" name="currentPassword" placeholder="Enter current password to change" disabled>
-                </div>
-                <div class="input-group">
-                    <label for="newPassword">New Password</label>
-                    <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password" disabled>
-                </div>
+                <div class="input-group"><label for="fullName">Full Name</label><input type="text" id="fullName" name="fullName" disabled></div>
+                <div class="input-group"><label for="email">Email Address</label><input type="email" id="email" name="email" disabled></div>
+                <div class="input-group"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" disabled></div>
+                <hr style="border-color: #E9ECEF; margin: 30px 0;">
+                <div class="input-group"><label for="currentPassword">Current Password</label><input type="password" id="currentPassword" name="currentPassword" placeholder="Enter current password to change" disabled></div>
+                <div class="input-group"><label for="newPassword">New Password</label><input type="password" id="newPassword" name="newPassword" placeholder="Enter new password" disabled></div>
                 <div class="form-actions">
-                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
-                    <button type="submit" class="btn btn-primary" id="saveBtn">Save Changes</button>
+                    <button type="button" class="btn btn-secondary hidden" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary hidden" id="saveBtn">Save Changes</button>
                     <button type="button" class="btn btn-primary" id="editBtn">Edit Profile</button>
                 </div>
             </form>
         </div>
     </div>
-
     <script>
-        // Mock user data
-        const userProfile = {
-            fullName: 'Aarav Sharma',
-            email: 'aarav.sharma@example.com',
-            phone: '+91 98765 43210'
-        };
-
-        // Get form elements
-        const form = document.getElementById('profileForm');
-        const inputs = form.querySelectorAll('input');
-        const editBtn = document.getElementById('editBtn');
-        const saveBtn = document.getElementById('saveBtn');
-        const cancelBtn = document.getElementById('cancelBtn');
-
-        // Function to populate form with user data
-        function populateForm() {
-            document.getElementById('fullName').value = userProfile.fullName;
-            document.getElementById('email').value = userProfile.email;
-            document.getElementById('phone').value = userProfile.phone;
-        }
-
-        // Function to toggle between view and edit mode
+        const userProfile = { fullName: 'Aarav Sharma', email: 'aarav.sharma@example.com', phone: '+91 98765 43210' };
+        const form = document.getElementById('profileForm'), inputs = form.querySelectorAll('input'), editBtn = document.getElementById('editBtn'), saveBtn = document.getElementById('saveBtn'), cancelBtn = document.getElementById('cancelBtn');
+        function populateForm() { document.getElementById('fullName').value = userProfile.fullName; document.getElementById('email').value = userProfile.email; document.getElementById('phone').value = userProfile.phone; }
         function setViewMode(isViewMode) {
-            inputs.forEach(input => {
-                // Email is never editable
-                if (input.id !== 'email') {
-                    input.disabled = isViewMode;
-                }
-            });
-
-            editBtn.classList.toggle('hidden', !isViewMode);
-            saveBtn.classList.toggle('hidden', isViewMode);
-            cancelBtn.classList.toggle('hidden', isViewMode);
+            inputs.forEach(input => { if (input.id !== 'email') { input.disabled = isViewMode; } });
+            editBtn.classList.toggle('hidden', !isViewMode); saveBtn.classList.toggle('hidden', isViewMode); cancelBtn.classList.toggle('hidden', isViewMode);
         }
-
-        // Event Listeners
-        editBtn.addEventListener('click', () => {
-            setViewMode(false); // Switch to edit mode
-        });
-
-        cancelBtn.addEventListener('click', () => {
-            populateForm(); // Reset any changes
-            setViewMode(true); // Switch back to view mode
-        });
-
-        form.addEventListener('submit', (event) => {
-            event.preventDefault();
-            // In a real app, you would save the data here
-            alert('Profile updated successfully!');
-            setViewMode(true); // Switch back to view mode after saving
-        });
-
-        // Initial setup on page load
-        window.addEventListener('load', () => {
-            populateForm();
-            setViewMode(true); // Start in view mode
-        });
+        editBtn.addEventListener('click', () => { setViewMode(false); });
+        cancelBtn.addEventListener('click', () => { populateForm(); setViewMode(true); });
+        form.addEventListener('submit', (event) => { event.preventDefault(); alert('Profile updated successfully!'); setViewMode(true); });
+        window.addEventListener('load', () => { populateForm(); setViewMode(true); });
     </script>
 </body>
 </html>

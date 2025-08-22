@@ -9,49 +9,38 @@
         body {
             font-family: 'Montserrat', sans-serif;
             margin: 0;
-            color: #EAEAEA;
-            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/background.jpeg');
+            color: #FFFFFF; /* White text on hero */
+            background-color: #F5F5F5; /* Fallback background */
+        }
+        .hero-section {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/background.jpeg');
             background-position: center; 
             background-repeat: no-repeat; 
             background-size: cover;
-            height: 100vh; /* Ensure body takes full height */
-            overflow: hidden; /* Prevent scrolling */
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
         .navbar {
             display: flex; 
             justify-content: space-between; 
             align-items: center;
             padding: 15px 40px; 
-            background-color: rgba(0, 0, 0, 0.5); /* Made navbar slightly transparent */
+            background-color: transparent;
         }
-        .navbar .logo { font-size: 1.8rem; font-weight: 700; color: #FFD700; text-decoration: none; }
-        .nav-links a { color: #EAEAEA; text-decoration: none; margin: 0 15px; font-weight: 600; }
-        .nav-links a:hover { color: #FFD700; }
-        .nav-actions .btn { padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; margin-left: 10px; }
-        .btn-secondary { background-color: transparent; color: #FFD700; border: 2px solid #FFD700; }
-        .btn-primary { background-color: #FFD700; color: #1a1a1a; border: 2px solid #FFD700; }
+        .navbar .logo { font-size: 1.8rem; font-weight: 700; color: #FFFFFF; text-decoration: none; }
+        .nav-links a { color: #FFFFFF; text-decoration: none; margin: 0 15px; font-weight: 600; }
+        .nav-links a:hover { text-decoration: underline; }
+        .nav-actions .btn { padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; margin-left: 10px; transition: all 0.3s ease; }
+        .btn-secondary { background-color: transparent; color: #FFFFFF; border: 2px solid #FFFFFF; }
+        .btn-secondary:hover { background-color: #FFFFFF; color: #36454F; }
+        .btn-primary { background-color: #4169E1; color: #FFFFFF; border: 2px solid #4169E1; }
+        .btn-primary:hover { background-color: #3557bd; }
 
-        /* --- NEW: Main section for centering content --- */
-        main {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: calc(100vh - 75px); /* Full height minus navbar height */
-            padding: 20px;
-        }
-
-        /* --- UPDATED: Transparent "Glass" Effect --- */
         .welcome-container { 
             text-align: center; 
-            background: rgba(0, 0, 0, 0.45);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            padding: 50px 70px;
+            margin: auto;
         }
-
         .welcome-container h1 { 
             font-size: 3.5rem; 
             font-weight: 700; 
@@ -60,31 +49,30 @@
         }
         .welcome-container p { 
             font-size: 1.3rem; 
-            color: #BDBDBD; 
+            color: #EAEAEA; 
             margin-bottom: 0; 
         }
     </style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="logo">RentHome</a>
-        <div class="nav-links">
-            <a href="about.html">About Us</a>
-            <a href="contact.html">Contact</a>
-            <a href="faq.html">FAQ</a>
-        </div>
-        <div class="nav-actions">
-            <a href="customer-login.html" class="btn btn-secondary">Customer Login</a>
-            <a href="owner-login.html" class="btn btn-primary">Owner Login</a>
-        </div>
-    </nav>
+    <div class="hero-section">
+        <nav class="navbar">
+            <a href="index.html" class="logo">RentHome</a>
+            <div class="nav-links">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQ</a>
+            </div>
+            <div class="nav-actions">
+                <a href="customer-login.html" class="btn btn-secondary">Customer Login</a>
+                <a href="owner-login.html" class="btn btn-primary">Owner Login</a>
+            </div>
+        </nav>
 
-    <main>
-        <div class="welcome-container">
+        <main class="welcome-container">
             <h1>Welcome to RentHome</h1>
             <p>Your next home is just a click away.</p>
-        </div>
-    </main>
-
+        </main>
+    </div>
 </body>
 </html>

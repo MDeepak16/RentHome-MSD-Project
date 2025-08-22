@@ -5,145 +5,67 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RentHome - Owner Login</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-    
     <style>
-        /* General Body Styles - Same as the welcome page */
         body {
             font-family: 'Montserrat', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            color: #EAEAEA;
-            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/background.jpeg');
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: cover;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; margin: 0;
+            background-color: #F8F9FA;
+            color: #36454F;
         }
-
-        /* Login Container - Styled like the previous container */
         .login-container {
-            width: 400px;
-            text-align: center;
-            background-color: rgba(30, 30, 30, 0.85);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 400px; text-align: center;
+            background-color: #FFFFFF;
+            padding: 50px; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #E9ECEF;
         }
-
-        header h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 30px;
-            color: #FFFFFF;
-        }
-        
-        /* Form Styling */
-        .login-form .input-group {
-            margin-bottom: 20px;
-            text-align: left;
-        }
-
-        .login-form label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #BDBDBD;
-        }
-
+        header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 30px; }
+        .login-form .input-group { margin-bottom: 20px; text-align: left; }
+        .login-form label { display: block; margin-bottom: 8px; font-weight: 600; color: #555; }
         .login-form input {
-            width: 100%;
-            padding: 12px 15px;
-            border-radius: 8px;
-            border: 1px solid #555;
-            background-color: #333;
-            color: #EAEAEA;
-            font-size: 1rem;
-            box-sizing: border-box; /* Ensures padding doesn't affect width */
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            width: 100%; padding: 12px 15px; border-radius: 8px;
+            border: 1px solid #ccc; background-color: #F8F9FA;
+            color: #36454F; font-size: 1rem; box-sizing: border-box;
+            transition: border-color 0.3s ease;
         }
-
-        .login-form input:focus {
-            outline: none;
-            border-color: #FFD700; /* Gold focus color */
-            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
-        }
-
-        /* Login Button */
+        .login-form input:focus { outline: none; border-color: #4169E1; }
         .btn-login {
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 10px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            color: #252525;
-            background-color: #FFD700; /* Gold */
-            margin-top: 10px;
+            width: 100%; padding: 15px; border: none; border-radius: 10px; font-size: 1.1rem;
+            font-weight: 600; cursor: pointer; color: #FFFFFF;
+            background-color: #4169E1;
+            margin-top: 10px; transition: background-color 0.3s ease;
         }
-
-        .btn-login:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
-            background-color: #FFC700;
-        }
-        
-        /* Links below the form */
-        .form-links {
-            margin-top: 25px;
-            color: #BDBDBD;
-        }
-
-        .form-links a {
-            color: #FFD700; /* Gold */
-            text-decoration: none;
-            font-weight: 600;
-            transition: text-decoration 0.2s ease;
-        }
-
-        .form-links a:hover {
-            text-decoration: underline;
-        }
-
+        .btn-login:hover { background-color: #3557bd; }
+        .form-links { margin-top: 25px; color: #555; font-size: 0.9rem; }
+        .form-links a { color: #4169E1; text-decoration: none; font-weight: 600; }
+        .form-links a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
-
     <div class="login-container">
-        <header>
-            <h1>Owner Login</h1>
-        </header>
+        <header><h1>Owner Login</h1></header>
         <form class="login-form" id="loginForm">
-    <div class="input-group">
-        <label for="email">Email Address</label>
-        <input type="email" id="email" name="email" placeholder="you@example.com" required>
-    </div>
-    <div class="input-group">
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" placeholder="Enter your password" required>
-    </div>
-    <button type="submit" class="btn-login">Log In</button>
-</form>
-
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn-login">Log In</button>
+        </form>
         <div class="form-links">
             <p>Want to list your property? <a href="owner-register.html">Register Here</a></p>
             <p><a href="index.html">← Back to Home</a></p>
         </div>
     </div>
     <script>
-    document.getElementById('loginForm').addEventListener('submit', function(event) {
-        event.preventDefault(); // Prevent default form submission
-
-        // In a real application, you would validate credentials here
-        
-        // Redirect to the owner dashboard
-        window.location.href = 'owner-dashboard.html';
-    });
-</script>
-
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            window.location.href = 'owner-dashboard.html';
+        });
+    </script>
 </body>
 </html>

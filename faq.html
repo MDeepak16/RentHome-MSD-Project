@@ -7,50 +7,27 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        body { font-family: 'Montserrat', sans-serif; margin: 0; background-color: #1a1a1a; color: #EAEAEA; }
-        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background-color: rgba(30, 30, 30, 0.9); }
-        .navbar .logo { font-size: 1.8rem; font-weight: 700; color: #FFD700; text-decoration: none; }
-        .nav-links a { color: #EAEAEA; text-decoration: none; margin: 0 15px; font-weight: 600; }
-        .nav-links a.active, .nav-links a:hover { color: #FFD700; }
-        .nav-actions .btn { padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; margin-left: 10px; }
-        .btn-secondary { background-color: transparent; color: #FFD700; border: 2px solid #FFD700; }
-        .btn-primary { background-color: #FFD700; color: #1a1a1a; border: 2px solid #FFD700; }
-
+        body { font-family: 'Montserrat', sans-serif; margin: 0; background-color: #F8F9FA; color: #36454F; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background-color: #FFFFFF; border-bottom: 1px solid #E9ECEF; }
+        .navbar .logo { font-size: 1.8rem; font-weight: 700; color: #4169E1; text-decoration: none; }
+        .nav-links a { color: #36454F; text-decoration: none; margin: 0 15px; font-weight: 600; }
+        .nav-links a.active, .nav-links a:hover { color: #4169E1; }
+        .nav-actions .btn { padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; margin-left: 10px; transition: all 0.3s ease; }
+        .btn-secondary { background-color: transparent; color: #4169E1; border: 2px solid #4169E1; }
+        .btn-secondary:hover { background-color: #4169E1; color: #FFFFFF; }
+        .btn-primary { background-color: #4169E1; color: #FFFFFF; border: 2px solid #4169E1; }
+        .btn-primary:hover { background-color: #3557bd; }
         .hero { text-align: center; padding: 80px 20px; }
         .hero h1 { font-size: 3.5rem; margin: 0; }
-        
         .faq-container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
-        .faq-section h2 { font-size: 2.5rem; margin-bottom: 30px; color: #FFD700; border-bottom: 2px solid #555; padding-bottom: 10px; }
-        
-        details {
-            background-color: #2b2b2b;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            padding: 20px;
-        }
-        summary {
-            font-size: 1.3rem;
-            font-weight: 600;
-            cursor: pointer;
-            list-style: none; /* Removes default triangle */
-        }
-        summary::-webkit-details-marker { display: none; } /* For Chrome/Safari */
-        summary::after {
-            content: '+';
-            float: right;
-            font-size: 1.5rem;
-            color: #FFD700;
-        }
+        .faq-section h2 { font-size: 2.5rem; margin-bottom: 30px; color: #36454F; border-bottom: 2px solid #E9ECEF; padding-bottom: 10px; }
+        details { background-color: #FFFFFF; border: 1px solid #E9ECEF; border-radius: 10px; margin-bottom: 15px; padding: 20px; }
+        summary { font-size: 1.3rem; font-weight: 600; cursor: pointer; list-style: none; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '+'; float: right; font-size: 1.5rem; color: #4169E1; }
         details[open] summary::after { content: '−'; }
-        details p {
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid #444;
-            line-height: 1.6;
-            color: #BDBDBD;
-        }
-        
-        .footer { background-color: #2b2b2b; color: #BDBDBD; text-align: center; padding: 30px 20px; margin-top: 60px; }
+        details p { margin-top: 20px; padding-top: 20px; border-top: 1px solid #E9ECEF; line-height: 1.6; color: #555; }
+        .footer { background-color: #FFFFFF; border-top: 1px solid #E9ECEF; color: #555; text-align: center; padding: 30px 20px; margin-top: 60px; }
     </style>
 </head>
 <body>
@@ -67,47 +44,21 @@
             <a href="owner-login.html" class="btn btn-primary">Owner Login</a>
         </div>
     </nav>
-    
-    <div class="hero">
-        <h1>Frequently Asked Questions</h1>
-    </div>
-
+    <div class="hero"><h1>Frequently Asked Questions</h1></div>
     <div class="faq-container">
         <div class="faq-section">
             <h2>For Renters</h2>
-            <details>
-                <summary>How do I book a property?</summary>
-                <p>Simply find a property you like on our "Browse Properties" page, view its details, and click the "Book Now" button. Your request will be sent to the property owner for approval.</p>
-            </details>
-            <details>
-                <summary>Are the properties verified?</summary>
-                <p>Yes, all properties listed on RentHome go through a verification process by our team to ensure they meet our quality and safety standards.</p>
-            </details>
-            <details>
-                <summary>How do I pay my rent?</summary>
-                <p>Payments are handled through our secure online portal. Once your booking is confirmed, you will be able to make payments directly from your customer dashboard.</p>
-            </details>
+            <details><summary>How do I book a property?</summary><p>Simply find a property you like on our "Browse Properties" page, view its details, and click the "Book Now" button. Your request will be sent to the property owner for approval.</p></details>
+            <details><summary>Are the properties verified?</summary><p>Yes, all properties listed on RentHome go through a verification process by our team to ensure they meet our quality and safety standards.</p></details>
+            <details><summary>How do I pay my rent?</summary><p>Payments are handled through our secure online portal. Once your booking is confirmed, you will be able to make payments directly from your customer dashboard.</p></details>
         </div>
-
         <div class="faq-section" style="margin-top: 60px;">
             <h2>For Owners</h2>
-            <details>
-                <summary>How do I list my property?</summary>
-                <p>After creating an owner account, navigate to your dashboard and click the "Add New Property" button. Fill out the required details in the form, and your property will be submitted for verification.</p>
-            </details>
-            <details>
-                <summary>How do I receive payments?</summary>
-                <p>Tenant payments are processed through our secure gateway and are transferred directly to the bank account you provide in your owner profile at the beginning of each rental month.</p>
-            </details>
-             <details>
-                <summary>What are the fees for listing a property?</summary>
-                <p>We charge a small commission fee only upon a successful booking. There are no fees for simply listing your property on our platform.</p>
-            </details>
+            <details><summary>How do I list my property?</summary><p>After creating an owner account, navigate to your dashboard and click the "Add New Property" button. Fill out the required details in the form, and your property will be submitted for verification.</p></details>
+            <details><summary>How do I receive payments?</summary><p>Tenant payments are processed through our secure gateway and are transferred directly to the bank account you provide in your owner profile at the beginning of each rental month.</p></details>
+            <details><summary>What are the fees for listing a property?</summary><p>We charge a small commission fee only upon a successful booking. There are no fees for simply listing your property on our platform.</p></details>
         </div>
     </div>
-
-    <footer class="footer">
-        <p>&copy; 2025 RentHome. All Rights Reserved.</p>
-    </footer>
+    <footer class="footer"><p>&copy; 2025 RentHome. All Rights Reserved.</p></footer>
 </body>
 </html>
